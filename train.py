@@ -116,7 +116,9 @@ def main():
     tmp.unlink()
     for extra in out.glob("_fp32.onnx*"):
         extra.unlink()
-    tok.save_vocabulary(str(out))
+    # vocab.txt for the app's WordPiece tokenizer (written directly: newer tokenizers may only save tokenizer.json)
+    vocab = sorted(tok.get_vocab().items(), key=lambda kv: kv[1])
+    (out / "vocab.txt").write_text("\n".join(t for t, _ in vocab) + "\n", encoding="utf-8")
     (out / "labels.json").write_text(json.dumps(labels))
     (out / "config.json").write_text(json.dumps({"base_model": a.model, "max_len": a.max_len, "labels": labels,
                                                  "epochs": a.epochs, "train_samples": len(train)}, indent=2))

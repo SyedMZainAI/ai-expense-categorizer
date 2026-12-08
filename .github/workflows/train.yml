@@ -9,7 +9,7 @@ on:
         description: "Hugging Face BERT checkpoint"
         default: "google/bert_uncased_L-4_H-512_A-8"
       epochs:
-        default: "4"
+        default: "3"
 
 permissions:
   contents: write
