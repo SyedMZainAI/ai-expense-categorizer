@@ -235,7 +235,8 @@ def build_text(n: int, seed: int = 0):
     splits = {"train": [], "val": [], "test": []}
     for i in range(n):
         cat = CATEGORIES[i % len(CATEGORIES)]
-        split = "test" if i % 10 == 0 else "val" if i % 10 == 1 else "train"
+        j = i // len(CATEGORIES)  # split on the round number, so every split has all categories
+        split = "test" if j % 10 == 0 else "val" if j % 10 == 1 else "train"
         merchant = rng.choice(test_m[cat] if split == "test" else train_m[cat])
         r = make_receipt(rng, cat, merchant, test_i[cat] if split == "test" else train_i[cat])
         # augmentation: 30% of train/val receipts hide the shop type, so the model must read the items
