@@ -1,0 +1,55 @@
+{
+  "base_model": "google/bert_uncased_L-4_H-512_A-8",
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.6198,
+      "val_acc": 0.9967
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.0089,
+      "val_acc": 0.9983
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.0047,
+      "val_acc": 0.9983
+    }
+  ],
+  "val_acc_best": 0.9983,
+  "test": {
+    "bert_accuracy": 0.9717,
+    "bert_macro_f1": 0.6548,
+    "tfidf_accuracy": 0.9867,
+    "tfidf_macro_f1": 0.6605,
+    "per_class_f1": {
+      "groceries": 0.973,
+      "dining": 0.0,
+      "auto": 0.99,
+      "finance": 0.0,
+      "utilities": 0.973,
+      "health": 0.0,
+      "shopping": 0.993,
+      "travel": 0.0
+    },
+    "n": 600
+  },
+  "test_hard": {
+    "bert_accuracy": 0.895,
+    "bert_macro_f1": 0.8955,
+    "tfidf_accuracy": 0.6183,
+    "tfidf_macro_f1": 0.6125,
+    "per_class_f1": {
+      "groceries": 0.923,
+      "dining": 0.859,
+      "auto": 0.881,
+      "finance": 0.914,
+      "utilities": 0.838,
+      "health": 0.921,
+      "shopping": 0.974,
+      "travel": 0.855
+    },
+    "n": 600
+  }
+}

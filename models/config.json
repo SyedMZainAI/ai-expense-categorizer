@@ -1,0 +1,16 @@
+{
+  "base_model": "google/bert_uncased_L-4_H-512_A-8",
+  "max_len": 128,
+  "labels": [
+    "groceries",
+    "dining",
+    "auto",
+    "finance",
+    "utilities",
+    "health",
+    "shopping",
+    "travel"
+  ],
+  "epochs": 3,
+  "train_samples": 4800
+}
