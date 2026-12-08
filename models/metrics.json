@@ -3,52 +3,52 @@
   "history": [
     {
       "epoch": 1,
-      "train_loss": 0.6198,
-      "val_acc": 0.9967
+      "train_loss": 0.5987,
+      "val_acc": 1.0
     },
     {
       "epoch": 2,
-      "train_loss": 0.0089,
-      "val_acc": 0.9983
+      "train_loss": 0.0115,
+      "val_acc": 1.0
     },
     {
       "epoch": 3,
-      "train_loss": 0.0047,
-      "val_acc": 0.9983
+      "train_loss": 0.0045,
+      "val_acc": 1.0
     }
   ],
-  "val_acc_best": 0.9983,
+  "val_acc_best": 1.0,
   "test": {
-    "bert_accuracy": 0.9717,
-    "bert_macro_f1": 0.6548,
-    "tfidf_accuracy": 0.9867,
-    "tfidf_macro_f1": 0.6605,
+    "bert_accuracy": 0.9867,
+    "bert_macro_f1": 0.9867,
+    "tfidf_accuracy": 0.9833,
+    "tfidf_macro_f1": 0.9834,
     "per_class_f1": {
-      "groceries": 0.973,
-      "dining": 0.0,
-      "auto": 0.99,
-      "finance": 0.0,
-      "utilities": 0.973,
-      "health": 0.0,
+      "groceries": 0.98,
+      "dining": 0.974,
+      "auto": 0.987,
+      "finance": 0.993,
+      "utilities": 0.98,
+      "health": 0.993,
       "shopping": 0.993,
-      "travel": 0.0
+      "travel": 0.993
     },
     "n": 600
   },
   "test_hard": {
-    "bert_accuracy": 0.895,
-    "bert_macro_f1": 0.8955,
-    "tfidf_accuracy": 0.6183,
-    "tfidf_macro_f1": 0.6125,
+    "bert_accuracy": 0.8483,
+    "bert_macro_f1": 0.8483,
+    "tfidf_accuracy": 0.5683,
+    "tfidf_macro_f1": 0.5617,
     "per_class_f1": {
-      "groceries": 0.923,
-      "dining": 0.859,
-      "auto": 0.881,
-      "finance": 0.914,
-      "utilities": 0.838,
-      "health": 0.921,
-      "shopping": 0.974,
-      "travel": 0.855
+      "groceries": 0.773,
+      "dining": 0.789,
+      "auto": 0.942,
+      "finance": 0.809,
+      "utilities": 0.755,
+      "health": 0.973,
+      "shopping": 0.966,
+      "travel": 0.78
     },
     "n": 600
   }
