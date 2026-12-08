@@ -1,0 +1,114 @@
+[
+  {
+    "file": "receipt_01_groceries.jpg",
+    "category": "groceries",
+    "merchant": "Prairie Foods",
+    "date": "2026-05-04",
+    "total": 13.17
+  },
+  {
+    "file": "receipt_02_dining.jpg",
+    "category": "dining",
+    "merchant": "Little Kitchen",
+    "date": "2026-02-09",
+    "total": 107.89
+  },
+  {
+    "file": "receipt_03_auto.jpg",
+    "category": "auto",
+    "merchant": "Gearbox Lube Center",
+    "date": "2026-05-23",
+    "total": 334.51
+  },
+  {
+    "file": "receipt_04_finance.jpg",
+    "category": "finance",
+    "merchant": "Union Finance",
+    "date": "2026-07-21",
+    "total": 526.38
+  },
+  {
+    "file": "receipt_05_utilities.jpg",
+    "category": "utilities",
+    "merchant": "Atlas Fiber Net",
+    "date": "2026-09-05",
+    "total": 251.32
+  },
+  {
+    "file": "receipt_06_health.jpg",
+    "category": "health",
+    "merchant": "Medi Medical Center",
+    "date": "2026-01-15",
+    "total": 235.27
+  },
+  {
+    "file": "receipt_07_shopping.jpg",
+    "category": "shopping",
+    "merchant": "Mega Fashion",
+    "date": "2026-11-10",
+    "total": 624.35
+  },
+  {
+    "file": "receipt_08_travel.jpg",
+    "category": "travel",
+    "merchant": "Metro Car Rental",
+    "date": "2026-03-08",
+    "total": 942.75
+  },
+  {
+    "file": "receipt_09_groceries.jpg",
+    "category": "groceries",
+    "merchant": "Value Mart",
+    "date": "2026-05-07",
+    "total": 19.2
+  },
+  {
+    "file": "receipt_10_dining.jpg",
+    "category": "dining",
+    "merchant": "Urban Pizzeria",
+    "date": "2026-07-16",
+    "total": 105.3
+  },
+  {
+    "file": "receipt_11_auto.jpg",
+    "category": "auto",
+    "merchant": "Pit Stop Lube Center",
+    "date": "2026-08-02",
+    "total": 514.31
+  },
+  {
+    "file": "receipt_12_finance.jpg",
+    "category": "finance",
+    "merchant": "Beacon Credit Union",
+    "date": "2026-10-07",
+    "total": 602.66
+  },
+  {
+    "file": "receipt_13_utilities.jpg",
+    "category": "utilities",
+    "merchant": "Rapid Energy",
+    "date": "2026-05-15",
+    "total": 41.32
+  },
+  {
+    "file": "receipt_14_health.jpg",
+    "category": "health",
+    "merchant": "Vital Pharmacy",
+    "date": "2026-09-11",
+    "total": 352.27
+  },
+  {
+    "file": "receipt_15_shopping.jpg",
+    "category": "shopping",
+    "merchant": "Nordic Bookshop",
+    "date": "2026-11-15",
+    "total": 487.46
+  },
+  {
+    "file": "receipt_16_travel.jpg",
+    "category": "travel",
+    "merchant": "Comfort Travel Agency",
+    "date": "2026-03-09",
+    "total": 1200.12
+  }
+]

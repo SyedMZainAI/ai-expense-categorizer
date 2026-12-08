@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Expense Categorizer · Demo</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="logo" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="22" height="22"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M6 3h12v18l-3-2-3 2-3-2-3 2V3Z"/><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M9 8h6M9 12h6M9 16h3"/></svg>
+    </div>
+    <div>
+      <h1>AI Expense Categorizer</h1>
+      <p>Receipt OCR + fine-tuned BERT → categorized spending</p>
+    </div>
+  </div>
+  <div class="stack"><span>Python</span><span>BERT</span><span>OCR</span><span>Flask</span><span id="modelChip" class="model">loading model…</span></div>
+</header>
+
+<main class="grid">
+  <aside class="card side">
+    <h2>Add receipts</h2>
+    <label class="drop" id="drop">
+      <input type="file" id="files" accept="image/*" multiple hidden>
+      <b>Drop receipt photos</b><span>or click · JPG / PNG · several at once</span>
+    </label>
+    <div class="side-head"><h3>Sample receipts</h3><button class="link" id="allBtn">Add all</button></div>
+    <p class="hint">Fictional shops and items the model never saw in training.</p>
+    <div class="samples">
+      {% for s in samples %}
+      <button class="sample" data-name="{{ s }}" title="{{ s }}"><img src="/samples/{{ s }}" alt="" loading="lazy"></button>
+      {% endfor %}
+    </div>
+  </aside>
+
+  <section class="card mainc">
+    <div class="head">
+      <h2>Expenses <small id="count"></small></h2>
+      <div class="actions">
+        <button class="btn ghost" id="csvBtn" disabled>CSV</button>
+        <button class="btn" id="xlsxBtn" disabled>Export Excel</button>
+      </div>
+    </div>
+    <div id="progress" class="progress" hidden><i></i><span></span></div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th></th><th>Date</th><th>Merchant</th><th>Category</th><th class="num">Total</th><th>Confidence</th></tr></thead>
+        <tbody id="rows"><tr class="empty"><td colspan="6">Add a receipt to start. Each one is OCR'd and categorized by BERT.</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <aside class="side-r">
+    <section class="card">
+      <h2>Spending by category</h2>
+      <div class="big" id="grand">$0.00</div>
+      <div id="bars" class="bars"></div>
+    </section>
+    <section class="card detail" id="detail">
+      <h2>Receipt detail</h2>
+      <p class="hint">Click a row to see the OCR text and BERT's top predictions.</p>
+    </section>
+  </aside>
+</main>
+<footer>Demo build · synthetic receipts · the production version ran on real (confidential) receipts</footer>
+<script>window.CATEGORIES = {{ categories|tojson }};</script>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
