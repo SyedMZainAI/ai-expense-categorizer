@@ -15,7 +15,9 @@ Reads receipts with OCR and categorizes spending (groceries, auto, finance and m
 > are **synthetic** (all shops are fictional), and the README reports accuracy on **shops and items the model
 > never saw**.
 
-<!-- DEMO -->
+![Demo](docs/demo.gif)
+
+▶️ [Full demo video (MP4)](docs/demo.mp4)
 
 ## How it works
 
@@ -34,7 +36,25 @@ receipt photo ─► OpenCV (crop paper, deskew, denoise, binarize) ─► Tesse
 
 ## Results
 
-<!-- METRICS -->
+Model: **BERT-small** (`google/bert_uncased_L-4_H-512_A-8`), fine-tuned for 3 epochs on 4,800 synthetic receipts
+on a free GitHub Actions CPU runner, then exported to **int8 ONNX (29 MB)**. All numbers below come from the
+**exported model run by the app's own tokenizer**, i.e. exactly what the app serves.
+
+| Test set (600 receipts each) | Fine-tuned BERT | TF-IDF + logistic regression baseline |
+|---|---|---|
+| **Unseen shops and unseen items** | **98.7%** accuracy (macro-F1 0.987) | 98.3% |
+| **Hard:** unseen items, brand names with no category word | **84.8%** (macro-F1 0.848) | 56.8% |
+
+On ordinary receipts, shop names like *"… Pharmacy"* make the task easy for any model. The **hard set** is where
+BERT's pretrained language knowledge pays off: it knows *"Ibuprofen"* is health and *"AdBlue"* is auto without ever
+having seen those words on a training receipt, while the keyword baseline drops to near-guessing.
+
+![Confusion matrix on the hard test set](docs/confusion_matrix.png)
+
+**Full pipeline on the 16 sample photos** (photo → OCR → fields → BERT): merchant, date and total read correctly on
+**16/16**, category correct on **15/16**. The miss is a two-item basket (butter and avocados) that BERT labels
+*dining*. That is why low-confidence rows are flagged and categories can be corrected in one click.
+About 0.6 s per receipt on a laptop CPU.
 
 ## Quick start
 
